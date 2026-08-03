@@ -50,12 +50,12 @@ const ScoreRing = ({ score }: { score: number }) => {
 };
 
 const IssueCard = ({ issue }: { issue: IConsistencyIssue }) => (
-  <div className={`border rounded-xl p-4 space-y-2 ${SEVERITY_COLOR[issue.severity]}`}>
+  <div className={`border rounded-xl p-4 space-y-2 ${SEVERITY_COLOR[issue.severity] ?? "border-white/10 bg-white/5 text-white"}`}>
     <div className="flex items-center justify-between">
       <span className="text-xs font-bold uppercase tracking-wider">
         {TYPE_LABEL[issue.type] ?? issue.type}
       </span>
-      <span className={`text-xs px-2 py-0.5 rounded-full font-bold border ${SEVERITY_COLOR[issue.severity]}`}>
+      <span className={`text-xs px-2 py-0.5 rounded-full font-bold border ${SEVERITY_COLOR[issue.severity] ?? "border-white/20 text-white"}`}>py-0.5 rounded-full font-bold border ${SEVERITY_COLOR[issue.severity]}`}>
         {issue.severity}
       </span>
     </div>
